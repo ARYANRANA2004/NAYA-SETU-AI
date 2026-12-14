@@ -1,0 +1,16 @@
+.env*
+.venv
+.git
+**/node_modules
+frontend/dist
+frontend/test-results
+**/__pycache__
+.pytest_cache
+.ruff_cache
+storage
+screenshots
+knowledge_base/raw
+knowledge_base/chroma_db
+tests
+docs
+requirements-dev.txt

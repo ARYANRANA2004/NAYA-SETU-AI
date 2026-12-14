@@ -1,0 +1,23 @@
+RTI Application
+Date: {0}
+To: {2}
+Authority and location: {3}
+Applicant: {1}
+
+Subject: Request for information
+
+Please supply the following records for the period indicated below.
+Period covered: {5}
+
+Records requested
+{4}
+
+Preferred response format
+{6}
+
+Fee or exemption details
+{7}
+
+Please send correspondence to the applicant's postal address above.
+
+Signature of applicant: __________________

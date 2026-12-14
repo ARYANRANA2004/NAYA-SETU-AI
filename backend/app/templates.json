@@ -1,0 +1,8 @@
+{
+ "legal_notice":["Legal Notice","Sender and address","Recipient and address","Place and state","Subject","Delivery method","Agreement or obligation","Events and dates","Requested remedy","Requested response date"],
+ "consumer_complaint":["Consumer Complaint","Consumer and address","Seller and address","Commission name and location","Purchase date and order number","Problem and evidence","Cause of action and date","Basis for jurisdiction","Timing and limitation details","Grounds of complaint","Relief requested","Place of verification","Verification statement"],
+ "salary_notice":["Salary Demand Notice","Employee and address","Employer and address","Place and state","Designation and employment dates","Salary terms","Employment and unpaid period","Amount outstanding","Payment request","Requested payment date"],
+ "police_complaint":["Police Complaint","Complainant and address","Police station","District and state","Contact details","Subject","Incident date and location","Account of events","Action requested"],
+ "rti_application":["RTI Application","Applicant and postal address","Public Information Officer and authority","Central or state authority and location","Records requested","Period covered","Preferred response format","Fee or exemption details"],
+ "affidavit":["Affidavit Draft","Deponent and address","Place of declaration","Receiving authority and jurisdiction","Age and occupation","Purpose","Statements of fact","Verification statement"]
+}

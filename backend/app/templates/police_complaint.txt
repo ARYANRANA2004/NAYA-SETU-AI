@@ -1,0 +1,22 @@
+Police Complaint
+Date: {0}
+To the Officer in Charge, {2}
+District and state: {3}
+
+Complainant: {1}
+Contact: {4}
+
+Subject: {5}
+
+1. Incident date and location
+{6}
+
+2. Account of events
+{7}
+
+3. Action requested
+{8}
+
+I request an acknowledgement of receipt of this complaint.
+
+Signature of complainant: __________________

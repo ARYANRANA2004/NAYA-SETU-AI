@@ -1,0 +1,24 @@
+Legal Notice
+Date: {0}     Place: {3}
+Delivery method: {5}
+
+From: {1}
+To: {2}
+
+Subject: {4}
+
+1. Basis of notice
+{6}
+
+2. Events in chronological order
+{7}
+
+3. Remedy requested
+{8}
+
+4. Response requested by
+{9}
+
+Please respond in writing to the sender at the address above.
+
+Signature of sender: __________________

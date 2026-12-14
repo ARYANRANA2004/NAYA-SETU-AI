@@ -1,0 +1,15 @@
+**
+!backend/**/*.py
+!backend/app/prompts/answer.txt
+!backend/app/templates.json
+!frontend/src/main.tsx
+!frontend/src/style.css
+!frontend/package*.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!knowledge_base/processed/guides.json
+!knowledge_base/processed/nalsa.json
+!requirements-runtime.txt
+!backend/app/templates/*.txt
+!frontend/src/Salary.tsx

@@ -1,0 +1,56 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# JavaScript
+node_modules/
+dist/
+build/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Vector database
+knowledge_base/chroma_db/
+
+# Private documents
+storage/uploads/*
+storage/generated/*
+storage/corrected/*
+
+# Logs
+*.log
+
+# Private keys
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+frontend/test-results/
+
+# Deployment state and local-only data
+.vercel/
+storage/
+knowledge_base/raw/
+screenshots/
+*.sqlite-journal
+*.db-journal
+.vercel
+.env*
+!.env.example

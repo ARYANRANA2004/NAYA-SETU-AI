@@ -1,0 +1,35 @@
+Consumer Complaint
+Before {3}
+Date: {0}
+
+Complainant: {1}
+Versus
+Opposite party: {2}
+
+1. Transaction
+{4}
+
+2. Facts and supporting evidence
+{5}
+
+3. Cause of action
+{6}
+
+4. Jurisdiction
+{7}
+
+5. Limitation
+{8}
+
+6. Grounds of complaint
+{9}
+
+7. Prayer for relief
+I request the Commission to grant the following relief:
+{10}
+
+Verification
+Verified at {11} on {0}.
+{12}
+
+Signature of complainant: __________________

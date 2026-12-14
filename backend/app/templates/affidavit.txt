@@ -1,0 +1,21 @@
+Affidavit Draft
+Before {3}
+
+I, {1}, solemnly affirm and state as follows.
+Age and occupation: {4}
+
+1. Purpose of this affidavit
+{5}
+
+{6}
+
+Signature of deponent: __________________
+
+Verification
+Verified at {2} on {0}.
+{7}
+
+Signature of deponent: __________________
+
+Attestation, if required
+Reserved for the authorised officer. This draft has not been attested.

@@ -1,0 +1,26 @@
+Salary Demand Notice
+Date: {0}     Place: {3}
+From: {1}
+To: {2}
+
+Subject: Request for payment of outstanding salary
+
+1. Employment particulars
+{4}
+
+2. Agreed salary terms
+{5}
+
+3. Unpaid period
+{6}
+
+4. Amount outstanding
+{7}
+
+5. Payment requested
+{8}
+Requested payment date: {9}
+
+Please provide written confirmation of payment or a reconciliation of any difference.
+
+Signature of employee: __________________
