@@ -45,6 +45,8 @@ The listed fields are drafting prompts, not a determination of legal requirement
 
 ## Vercel
 
+The Vercel project `nyayasetu-ai` tracks `main` in `ARYANRANA2004/NAYA-SETU-AI`. Push or merge changes into `main` to trigger a production build. Check the Git commit in the [deployment dashboard](https://vercel.com/aryanrana2004s-projects/nyayasetu-ai/deployments) and verify the [live health endpoint](https://nyayasetu-ai-one.vercel.app/api/v1/health) after deployment.
+
 Use the repository root and vercel.json. The static Vite output and the FastAPI function share one origin. requirements.txt is the compact hosted dependency list. For Docker use requirements-runtime.txt. The full development snapshot is requirements-dev.txt.
 
 Configure server-side production variables only. Set RECEIPT_SECRET to a strong random secret to sign the review receipt. Set AI_PROVIDER to gemini, AI_MODEL to the selected model, ENABLE_AI to true and GEMINI_API_KEY to a sensitive variable. Never use frontend environment variables for keys. Do not commit .env files. WhatsApp is disabled in the hosted entry point.
