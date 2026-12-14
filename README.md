@@ -1,4 +1,4 @@
-# NyayaSetu AI
+# NyayaSetu AI (NAYA-SETU-AI)
 
 [Open the live demo](https://nyayasetu-ai-one.vercel.app) · Use fictional data only.
 
