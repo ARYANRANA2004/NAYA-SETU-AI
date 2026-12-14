@@ -56,3 +56,26 @@ def test_hosted(tmp_path, fmt):
         )
         assert c.get(prefix + "/chat").json() == []
         assert not cfg.storage.exists()
+
+
+def test_whatsapp_setup_only():
+    cfg = Settings(
+        _env_file=None,
+        hosted=True,
+        enable_whatsapp=False,
+        whatsapp_verify_token="fixture",
+    )
+    path = "/api/v1/whatsapp/webhook"
+    with TestClient(create_app(cfg)) as c:
+        params = {
+            "hub.mode": "subscribe",
+            "hub.challenge": "827",
+            "hub.verify_token": "fixture",
+        }
+        response = c.get(path, params=params)
+        assert response.status_code == 200 and response.text == "827"
+        assert (
+            c.get(path, params={**params, "hub.verify_token": "wrong"}).status_code
+            == 403
+        )
+        assert c.post(path, json={}).status_code == 503

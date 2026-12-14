@@ -23,3 +23,7 @@ Added legal.py, retrieval_data.py and test_guidance.py. Updated retrieval, impor
 The public demo at https://nyayasetu-ai-one.vercel.app runs the built frontend and FastAPI in hosted mode. Added api/service.py, vercel.json, .vercelignore, a separate development dependency snapshot, hosted storage behavior and test coverage. Gemini production credentials are server-side. WhatsApp is disabled. The hosted service does not retain file history. Keep examples fictional.
 
 Ran Ruff, TypeScript and Vite build, pytest (42 passed), local Playwright (4 passed), Vercel CLI deployment, live HTTP checks and live Playwright (4 passed). No live model inference was tested in this deployment. Initial GitHub CLI sign-in hit a rate limit and was retried with a newer CLI. Check the GitHub remote and Vercel Git connection before assuming automatic deployment is configured.
+
+## WhatsApp test setup
+
+Added a verification-only stage to api/service.py and backend/app/main.py, typed Meta payload validation in backend/app/whatsapp.py, a warm-instance replay check and text-only local answers. Updated tests, README and webhook documentation. Generated a verification token outside Git and set it as a sensitive Vercel production variable. Ruff and pytest passed (43 cases). Meta app setup, test sender, recipient verification and explicit activation of replies remain pending. No messages were sent.

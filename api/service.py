@@ -8,7 +8,6 @@ app = create_app(
         _env_file=None,
         hosted=True,
         app_env="production",
-        enable_whatsapp=False,
         embedding_model=None,
     )
 )

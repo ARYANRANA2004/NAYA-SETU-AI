@@ -155,24 +155,27 @@ def test_external(tmp_path, monkeypatch):
         )
         raw = json.dumps(
             {
+                "object": "whatsapp_business_account",
                 "entry": [
                     {
                         "changes": [
                             {
+                                "field": "messages",
                                 "value": {
                                     "metadata": {"phone_number_id": "123"},
                                     "messages": [
                                         {
                                             "from": "900",
+                                            "id": "wamid.example",
                                             "type": "text",
                                             "text": {"body": "NALSA helpline"},
                                         }
                                     ],
-                                }
+                                },
                             }
                         ]
                     }
-                ]
+                ],
             }
         ).encode()
         assert c.post(url, content=raw).status_code == 403
@@ -184,6 +187,13 @@ def test_external(tmp_path, monkeypatch):
             == 200
         )
         assert "15100" in sent[0]["text"]["body"]
+        assert (
+            c.post(
+                url, content=raw, headers={"X-Hub-Signature-256": "sha256=" + sig}
+            ).status_code
+            == 200
+        )
+        assert len(sent) == 1
 
 
 def test_consent_and_reference_allowlist(tmp_path, monkeypatch):

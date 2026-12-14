@@ -23,6 +23,7 @@ from .drafting import Wording, compose, specifications, suggest
 from .provider import client_for, provider
 from .retrieval import answer
 from .retrieval_data import GUIDES
+from .whatsapp import WhatsAppEvent
 
 Base = declarative_base()
 
@@ -331,6 +332,9 @@ def create_app(cfg: Settings | None = None):
         save(owner, "chat", json.dumps({"question": body.question, **result}))
         return result
 
+    # Verification can run before the operator enables outbound messaging.
+    processed: dict[str, float] = {}
+
     @app.get(prefix + "/whatsapp/webhook")
     def verify(
         mode: str = Query(alias="hub.mode"),
@@ -338,8 +342,7 @@ def create_app(cfg: Settings | None = None):
         challenge: str = Query(alias="hub.challenge"),
     ):
         if (
-            not cfg.enable_whatsapp
-            or not cfg.whatsapp_verify_token
+            not cfg.whatsapp_verify_token
             or mode != "subscribe"
             or not hmac.compare_digest(
                 token.encode(), cfg.whatsapp_verify_token.get_secret_value().encode()
@@ -355,7 +358,8 @@ def create_app(cfg: Settings | None = None):
             and cfg.meta_app_secret
             and cfg.whatsapp_access_token
             and cfg.whatsapp_phone_number_id
-            and cfg.graph_version
+            and re.fullmatch(r"v[0-9]+(?:\.[0-9]+)?", cfg.graph_version)
+            and cfg.whatsapp_phone_number_id.isdigit()
         ):
             raise HTTPException(503, "WhatsApp disabled.")
         raw = await request.body()
@@ -366,47 +370,67 @@ def create_app(cfg: Settings | None = None):
             ).hexdigest()
         )
         if not hmac.compare_digest(
-            expected, request.headers.get("x-hub-signature-256", "")
+            expected.encode(), request.headers.get("x-hub-signature-256", "").encode()
         ):
             raise HTTPException(403)
-        for entry in json.loads(raw).get("entry", []):
-            for change in entry.get("changes", []):
-                value = change.get("value", {})
+        try:
+            events = WhatsAppEvent.model_validate_json(raw)
+        except ValueError:
+            raise HTTPException(400, "Invalid webhook payload.") from None
+        for entry in events.entry:
+            for change in entry.changes:
+                data = change.value
                 if (
-                    value.get("metadata", {}).get("phone_number_id")
-                    != cfg.whatsapp_phone_number_id
+                    change.field != "messages"
+                    or data.metadata.phone_number_id != cfg.whatsapp_phone_number_id
                 ):
                     continue
-                for m in value.get("messages", []):
-                    if m.get("type") != "text":
+                for message in data.messages:
+                    if (
+                        message.type != "text"
+                        or not message.text
+                        or not message.text.body.strip()
+                    ):
                         continue
-                    owner = hashlib.sha256(("wa" + m["from"]).encode()).hexdigest()
-                    result = await run_in_threadpool(
-                        chat, Chat(question=m["text"]["body"][:1500]), owner
-                    )
-                    async with httpx.AsyncClient(timeout=10) as client:
-                        response = await client.post(
-                            f"https://graph.facebook.com/{cfg.graph_version}/{cfg.whatsapp_phone_number_id}/messages",
-                            headers={
-                                "Authorization": "Bearer "
-                                + cfg.whatsapp_access_token.get_secret_value()
-                            },
-                            json={
-                                "messaging_product": "whatsapp",
-                                "to": m["from"],
-                                "type": "text",
-                                "text": {
-                                    "body": result["answer"]
-                                    + "\nEducational only. Consult an advocate.\n"
-                                    + "\n".join(
-                                        dict.fromkeys(
-                                            p["url"] for p in result["sources"]
-                                        )
-                                    )
-                                },
-                            },
+                    now = time.monotonic()
+                    with lock:
+                        if processed.get(message.id, 0) > now:
+                            continue
+                        if len(processed) >= 1024:
+                            processed.pop(next(iter(processed)))
+                        processed[message.id] = now + 3600
+                    try:
+                        # No external inference or chat history for WhatsApp test traffic.
+                        result = await run_in_threadpool(
+                            answer, cfg, message.text.body.strip()[:1500]
                         )
-                        response.raise_for_status()
+                        links = "\n".join(
+                            dict.fromkeys(p["url"] for p in result["sources"])
+                        )
+                        reply = (
+                            result["answer"]
+                            + "\nEducational only. Consult an advocate.\n"
+                            + links
+                        )
+                        async with httpx.AsyncClient(timeout=10) as client:
+                            response = await client.post(
+                                f"https://graph.facebook.com/{cfg.graph_version}/{cfg.whatsapp_phone_number_id}/messages",
+                                headers={
+                                    "Authorization": "Bearer "
+                                    + cfg.whatsapp_access_token.get_secret_value()
+                                },
+                                json={
+                                    "messaging_product": "whatsapp",
+                                    "to": message.sender,
+                                    "type": "text",
+                                    "text": {"body": reply[:4096]},
+                                },
+                            )
+                            response.raise_for_status()
+                    except httpx.HTTPError:
+                        with lock:
+                            processed.pop(message.id, None)
+                        raise HTTPException(502, "WhatsApp delivery failed.") from None
         return {"status": "ok"}
 
     from fastapi.staticfiles import StaticFiles

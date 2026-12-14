@@ -23,3 +23,5 @@ Draft upgrade tests cover type-specific fields, annexures, numbered facts, A4 an
 Ask tests exercise seven issue outlines, unsupported questions, fabricated citations, context, mock consent and a browser flow checking the official consumer rules link. No live generation request was made.
 
 Hosted deployment checks added two Python cases for direct downloads, correction receipts and stateless chat across separate app instances. The full suite now passes 42 tests. Run the public browser checks from frontend with TEST_BASE_URL=https://nyayasetu-ai-one.vercel.app npx playwright test. The four workflows use synthetic examples and mock the Gemini wording request.
+
+WhatsApp pilot checks bring the suite to 43 cases. TestClient verifies challenge success, invalid tokens, disabled POST, HMAC validation and a duplicate signed message with mocked transport. Production challenge checks must suppress query parameters and secret values in output.

@@ -22,4 +22,4 @@ POST /documents/wording accepts type_id, text and consent set to true. It return
 
 POST /chat keeps answer, mode and sources for existing clients. A supported issue also returns topic, issue and sections with heading and text, plus context when the previous question supplied the topic. consent defaults to false. The UI renders the official titles and links from sources. The answer field contains the plain text equivalent for messaging clients.
 
-Hosted mode adds hosted=true to GET /provider. Export POSTs return attachments directly. Review returns a session-bound receipt as original_id. GET /chat returns an empty list, and POST /chat accepts previous as an optional question. The hosted application disables WhatsApp.
+Hosted mode adds hosted=true to GET /provider. Export POSTs return attachments directly. Review returns a session-bound receipt as original_id. GET /chat returns an empty list, and POST /chat accepts previous as an optional question. WhatsApp verification requires WHATSAPP_VERIFY_TOKEN. Replies separately require ENABLE_WHATSAPP and Meta credentials.
